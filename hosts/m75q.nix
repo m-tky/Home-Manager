@@ -37,8 +37,10 @@ in
 {
   home.packages = with pkgs; [
     freecad
+    kicad
     ryubing
     arduino-ide
+    appimage-run
     customJan
     llama-cpu
   ];
