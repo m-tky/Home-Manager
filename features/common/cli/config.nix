@@ -59,12 +59,12 @@ in
           unstagedChangesColor = [ "#e55561" ];
           defaultFgColor = [ "#a0a8b7" ];
         };
-        gui.showIcons = true;
+        gui.nerdFontsVersion = "3";
         git = {
           allBranchesLogCmds = [
             "git log --graph --color=always --abbrev-commit --pretty=format:'%C(#bf68d9)%h%Creset %C(#e2b86b)%d%Creset %C(#a0a8b7 bold)%s%Creset %C(#535965)- %an (%cr)%Creset' --"
           ];
-          branchLogCmd = "git log --graph --color=always --abbrev-commit --pretty=format:'%C(#bf68d9)%h%Creset %C(#e2b86b)%d%Creset %C(#a0a8b7 bold)%s%Creset %C(#535965)- %an (%cr)%Creset' $branchName --";
+          branchLogCmd = "git log --graph --color=always --abbrev-commit --pretty=format:'%C(#bf68d9)%h%Creset %C(#e2b86b)%d%Creset %C(#a0a8b7 bold)%s%Creset %C(#535965)- %an (%cr)%Creset' {{branchName}} --";
           diffRenderers = [
             {
               colorArg = "always";

@@ -22,6 +22,7 @@
     tree
     unzip
     zip
+    duckdb
   ];
 
   xdg.configFile = {
