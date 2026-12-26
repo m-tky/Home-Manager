@@ -122,13 +122,26 @@
             modules = [
               inputs.niri-flake.homeModules.config
               cfg.path
-              {
+              ({ pkgs, ... }: {
+                # Used to validate nix.conf, not to replace the system Nix installation.
+                nix.package = pkgs.nix;
+                # Keep system-wide caches; add the same shared caches for standalone HM.
+                nix.settings = {
+                  extra-substituters = [
+                    "https://cache.numtide.com"
+                    "https://nix-community.cachix.org"
+                  ];
+                  extra-trusted-public-keys = [
+                    "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+                    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+                  ];
+                };
                 home = {
                   username = cfg.username;
                   homeDirectory = cfg.homeDirectory;
                   stateVersion = "26.05";
                 };
-              }
+              })
             ];
             extraSpecialArgs = {
               inherit
