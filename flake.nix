@@ -91,7 +91,6 @@
           system = "x86_64-linux";
           username = "takuya";
           homeDirectory = "/home/takuya";
-          cudaSupport = true;
         };
         wsl = {
           path = ./hosts/wsl.nix;
