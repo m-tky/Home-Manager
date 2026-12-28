@@ -59,6 +59,7 @@ in
     ".local/bin/findcontent.sh".source = ../scripts/findcontent.sh;
   };
   programs.niri.settings = {
+    clipboard.disable-primary = true;
     prefer-no-csd = true;
     # 入力設定
     input = {
