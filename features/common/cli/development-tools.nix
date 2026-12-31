@@ -6,6 +6,7 @@
     noto-fonts-cjk-serif # 明朝体
     noto-fonts-cjk-sans # ゴシック体
     libertinus
+    forgejo-cli
     typst
     bun
     zsh-patina
